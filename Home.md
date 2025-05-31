@@ -146,6 +146,7 @@ This may also be useful in debugging if something goes wrong:
 You can run just the listman part manually:
 
 `sudo -u www-data php occ background-job:list   #Get the job ID
+
 `sudo -u www-data php occ background-job:execute {JOBID}
 
 # Debugging
@@ -155,7 +156,9 @@ The settings page contains a "last warning" box at the bottom. If there's been a
 ## View The Logs 
 
 `tail -f ./data/nextcloud.log
+
 Maybe filter it to just listman errors:
+
 `tail  ./data/nextcloud.log | grep -i listman
 
 
