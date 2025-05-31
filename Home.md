@@ -135,5 +135,28 @@ Click "Send To All". The numbers next to that button are the number remaining in
 
 The emails are sent in the nextcloud background cron. Every five minutes it should trigger. It will first send one email, then next time two, then next time four etc. Slowly building up the send-rate but a slow start to give you time to check the receipt and maybe correct it before it's sent to everyone if the first users report some horrible issue.
 
+Are the [background crons set up](https://docs.nextcloud.com/server/latest/admin_manual/configuration_server/background_jobs_configuration.html) on your system?
+
+You can run the background jobs manually with OCC from the command line. 
+
+This may also be useful in debugging if something goes wrong:
+
+`sudo -u www-data php cron.php
+
+You can run just the listman part manually:
+
+`sudo -u www-data php occ background-job:list   #Get the job ID
+`sudo -u www-data php occ background-job:execute {JOBID}
+
+# Debugging
+
+The settings page contains a "last warning" box at the bottom. If there's been a issue that might tell you why. Copy paste it somewhere to read it.
+
+## View The Logs 
+
+`tail -f ./data/nextcloud.log
+Maybe filter it to just listman errors:
+`tail  ./data/nextcloud.log | grep -i listman
+
 
 
