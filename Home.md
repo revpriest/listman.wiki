@@ -79,13 +79,13 @@ There are however some markup commands. Starting with a / at the beginning of a 
 
 New paragraphs at blank lines.
 
-`/h1 Headline
+`/h1 Headline`
 Headline. You can also use /h2 to /h6
 
-`/img https://image.example.com/apicture.jpg
+`/img https://image.example.com/apicture.jpg`
 Include an image. It'll be centered and half page width in the HTML email, and markdown in the text one.
 
-`/link https://www.example.com/somelink.html Text Of The Link 
+`/link https://www.example.com/somelink.html Text Of The Link `
 Include a link. It'll be blue underlined like normal in a HTML email and markdown syntax in the text one.
 
 Note that we don't create a newline in the output email for a link, so  
@@ -97,7 +97,7 @@ email.
 will produce an email like "this is a [very nice](https://example.com/) email"
 
 
-`/*link https://www.example.com/somelink.html Text Of The Bullet Point Link
+`/*link https://www.example.com/somelink.html Text Of The Bullet Point Link`
 We also allow links which start with a bullet point, for lists of links.
 
 '"
@@ -141,13 +141,13 @@ You can run the background jobs manually with OCC from the command line.
 
 This may also be useful in debugging if something goes wrong:
 
-`sudo -u www-data php cron.php
+`sudo -u www-data php cron.php`
 
 You can run just the listman part manually:
 
-`sudo -u www-data php occ background-job:list   #Get the job ID
+`sudo -u www-data php occ background-job:list   #Get the job ID`
 
-`sudo -u www-data php occ background-job:execute {JOBID}
+`sudo -u www-data php occ background-job:execute {JOBID}`
 
 # Debugging
 
@@ -155,11 +155,11 @@ The settings page contains a "last warning" box at the bottom. If there's been a
 
 ## View The Logs 
 
-`tail -f ./data/nextcloud.log
+`tail -f ./data/nextcloud.log`
 
 Maybe filter it to just listman errors:
 
-`tail  ./data/nextcloud.log | grep -i listman
+`tail  ./data/nextcloud.log | grep -i listman`
 
 
 
