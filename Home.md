@@ -155,11 +155,51 @@ The settings page contains a "last warning" box at the bottom. If there's been a
 
 ## View The Logs 
 
-`tail -f ./data/nextcloud.log`
-
-Maybe filter it to just listman errors:
-
-`tail  ./data/nextcloud.log | grep -i listman`
+`sudo -u www-data php occ log:watch`
 
 
+`sudo -u www-data php occ log:tail`
+
+
+## already passed sending limits
+
+We are careful not to spam, so we limit to sending just one email to an address per day.
+
+This is pretty frustrating when something is wrong and you're trying to debug it.
+ 
+You can delete the record of sending to a user so that it will try again.
+
+### Delete all sending record for a given message
+In mysql:
+
+Get the message ID:
+```
+select id,list_id, subject from oc_listman_message;
+'''
+
+Delete all records of sending that message
+```
+delete from oc_listman_sendjob where message_id = {MESSAGEID};
+```
+
+### Delete all records of sending to a particular user: 
+
+Find the user ID, note that memebers may have multiple entries if they are subscribed to multiple lists.
+
+```
+select id,list_id,name,state from oc_listman_member where email="XXX@example.com";
+```
+
+Delete all records of sending to that member 
+```
+delete from oc_listman_sendjob where member_id = {MEMBERID};
+```
+
+### Per-member limits
+
+Each member has a "lastsend" field in the member table. Reset that too.
+
+```
+update oc_listman_member set lastsend="1970-01-01" where email="XXX@emample.com"
+```
 
