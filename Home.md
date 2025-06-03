@@ -69,8 +69,6 @@ Click the name of the list in the left sidebar. The four buttons then on the rig
 
 Click "members" first and add yourself with "New Member", typing your name and email address, subscription status and hit save. 
 
-`Is there a bug here where you can't see the member you just saved? Maybe. Reload the page to check it's there.
-
 Click the "show messages" tab at the top, then click "new message"
 
 We deliberately use just text in the body of the email, helps ensure we send reasonable text as well as HTML mail, which is important to me since I read in Mutt.
@@ -112,9 +110,6 @@ And this is back to normal
 
 When the message is composed, you should hit the "save" button (and do that often when composing a long mail too). 
 
-```
-Is there a bug here where you can't see the message you first save and have to reload the page? Maybe. Reload the page.
-```
 
 ### Preview The Email 
 
