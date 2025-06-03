@@ -1,7 +1,7 @@
 # How do I clear the app to reinstall from scratch?
 
 ```
-sudo -u www-data php occ app:remove listman`
+sudo -u www-data php occ app:remove listman
 sudo rm -rf apps/listman`
 
 ```
