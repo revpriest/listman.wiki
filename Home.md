@@ -2,7 +2,7 @@
 
 ```
 sudo -u www-data php occ app:remove listman
-sudo rm -rf apps/listman`
+sudo rm -rf apps/listman
 
 ```
 And in mysql, drop the tables and Nexcloud's migration and cron settings:
